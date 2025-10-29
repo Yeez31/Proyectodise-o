@@ -1,0 +1,43 @@
+.reservaciones-container {
+  background-color: #e9f0f7;
+  min-height: 100vh;
+  border-radius: 10px;
+}
+
+/* Indicadores */
+.card-indicador {
+  min-width: 240px;
+  transition: transform 0.2s ease;
+}
+
+.card-indicador:hover {
+  transform: scale(1.03);
+}
+
+/* Ícono central */
+.icono-auto {
+  max-width: 120px;
+  opacity: 0.8;
+}
+
+/* Botón */
+.btn-outline-primary {
+  border-color: #7c6bf2;
+  color: #7c6bf2;
+}
+
+.btn-outline-primary:hover {
+  background-color: #7c6bf2;
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .reservaciones-container {
+    padding: 2rem 1rem;
+  }
+
+  .card-indicador {
+    width: 100%;
+  }
+}

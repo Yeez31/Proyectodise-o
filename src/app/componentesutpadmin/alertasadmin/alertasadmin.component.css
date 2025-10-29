@@ -1,0 +1,56 @@
+.alertas-container {
+  background-color: #fff;
+  border-radius: 8px;
+  min-height: 80vh;
+}
+
+/* Inputs */
+.input-custom {
+  border: 2px solid #000;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #000;
+  height: 45px;
+  font-size: 15px;
+}
+
+.input-custom:focus {
+  box-shadow: none;
+  border-color: #000;
+}
+
+/* Visualización */
+.visualizacion-card {
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+
+.alerta-box {
+  width: 280px;
+  height: 200px;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.alerta-icon {
+  width: 80px;
+  height: 80px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .input-custom {
+    font-size: 14px;
+    height: 40px;
+  }
+
+  .alerta-box {
+    width: 100%;
+    height: 180px;
+  }
+
+  .alerta-icon {
+    width: 60px;
+    height: 60px;
+  }
+}

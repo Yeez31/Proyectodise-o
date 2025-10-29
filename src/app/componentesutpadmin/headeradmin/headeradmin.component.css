@@ -1,0 +1,9 @@
+.logo {
+  width: 50px;
+}
+.circle {
+  width: 35px;
+  height: 35px;
+  background-color: #c4c4c4;
+  border-radius: 50%;
+}

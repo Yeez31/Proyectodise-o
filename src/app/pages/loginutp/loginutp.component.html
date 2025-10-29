@@ -1,0 +1,58 @@
+<div class="container-fluid min-vh-100 d-flex p-0 overflow-hidden">
+  <!-- IZQUIERDA -->
+  <div class="col-md-6 seccion-izquierda d-flex flex-column align-items-center justify-content-center p-0 h-100">
+    <img src="assets/loginutp.png" alt="auto" class="imagen-izquierda">
+  </div>
+
+  <!-- DERECHA -->
+  <div class="col-md-6 col-12 d-flex flex-column justify-content-center align-items-center p-5 bg-white h-100">
+    <div class="w-100" style="max-width: 400px;">
+      <div class="text-center mb-4">
+        <img src="assets/logoutp.png" alt="UTP" class="mb-3" style="max-width: 100px;">
+        <h3 class="fw-bold">¡Hola!</h3>
+        <p class="text-muted">Ingresa tus datos para <strong>iniciar sesión.</strong></p>
+      </div>
+
+      <!-- 👇 Se agregó el (ngSubmit) -->
+      <form (ngSubmit)="iniciarSesion()">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Usuario:</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Ingresa tu código UTP"
+            [(ngModel)]="usuario"
+            name="usuario"
+            required
+          >
+          <small class="text-muted">Ejemplo de usuario: U1531348 (no digitar el @utp.edu.pe)</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Contraseña:</label>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Ingresa tu contraseña"
+            [(ngModel)]="contrasena"
+            name="contrasena"
+            required
+          >
+        </div>
+
+        <div class="text-end mb-3">
+          <a href="#" class="text-decoration-none text-primary fw-semibold">Restablecer contraseña</a>
+        </div>
+
+        <!-- 👇 El botón ahora se activa solo si los campos están completos -->
+        <button
+          type="submit"
+          class="btn btn-primary w-100 rounded-3 py-2"
+          [disabled]="!usuario || !contrasena"
+        >
+          Iniciar sesión
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

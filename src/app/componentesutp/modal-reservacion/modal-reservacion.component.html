@@ -1,0 +1,371 @@
+<div class="modal-overlay" *ngIf="visible">
+  <div class="modal-container">
+    <button class="close-btn" (click)="cerrar()">✖</button>
+
+    <!-- Vista: selección de vehículo -->
+    <ng-container *ngIf="vistaActual === 'seleccion'">
+      <h3>Reservación:</h3>
+      <p>Seleccione el tipo de vehículo:</p>
+      <div class="vehicle-options ">
+        <div class="vehicle-card" *ngFor="let vehiculo of vehiculos"
+          [class.selected]="vehiculoSeleccionado === vehiculo.nombre" (click)="abrirVista(vehiculo.nombre)">
+          <img [src]="vehiculo.icono" [alt]="vehiculo.nombre" />
+          <div>
+            <span>{{ vehiculo.nombre }}</span>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Vista: contenido del vehículo -->
+    <!-- Vista: contenido para Carro -->
+    <ng-container *ngIf="vistaActual === 'automovil'">
+      <div class="container-fluid p-3">
+        <!-- Título -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4>
+            <img *ngIf="vehiculoActual" [src]="vehiculoActual.icono" [alt]="vehiculoActual.nombre" width="30"
+              height="30" class="me-2 align-middle" />
+            Reservación:
+          </h4>
+        </div>
+
+        <!-- Formulario principal -->
+        <form class="row g-3">
+          <!-- Fecha -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Seleccione el día:</label>
+            <input type="date" class="form-control" [(ngModel)]="reserva.dia" name="dia">
+          </div>
+
+          <!-- Hora llegada -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Hora de llegada:</label>
+            <input type="time" class="form-control" [(ngModel)]="reserva.horaLlegada" name="horaLlegada">
+          </div>
+
+          <!-- Hora salida -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Hora de salida:</label>
+            <input type="time" class="form-control" [(ngModel)]="reserva.horaSalida" name="horaSalida">
+          </div>
+
+          <!-- Sector -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Sector:</label>
+            <div class="d-flex">
+              <select class="form-select me-2" [(ngModel)]="reserva.sector" name="sector">
+                <option value="">Sector</option>
+                <option *ngFor="let s of sectores">{{ s }}</option>
+              </select>
+              <button class="btn btn-primary" type="button" (click)="verSector()">Ver Sectores</button>
+            </div>
+          </div>
+
+          <!-- Tipo de Vehículo -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Tipo de Vehículo:</label>
+            <div class="d-flex">
+              <input class="form-control me-2" value="Automóvil" disabled>
+              <input type="text" class="form-control" placeholder="Placa" [(ngModel)]="reserva.placa" name="placa">
+            </div>
+          </div>
+        </form>
+
+        <hr class="my-3">
+
+        <!-- Contenedor de mapa + lugares -->
+        <div class="row">
+          <div class="col-12">
+            <div class="border rounded p-3 bg-light">
+              <h6 class="fw-semibold mb-3">Sector: {{ reserva.sector || 'X' }}</h6>
+
+              <div class="row g-3 align-items-center">
+                <!-- Imagen del sector -->
+                <div class="col-lg-6 col-md-12 text-center" *ngIf="imagenSector">
+                  <img [src]="imagenSector" alt="Mapa del sector" class="img-fluid rounded shadow-sm w-100 sector-imagen" />
+                  </div>
+                  
+                  <!-- Cuadrícula de lugares -->
+                  <div class="col-lg-6 col-md-12">
+                    <p class="fw-semibold text-center text-lg-start">Seleccione el lugar:</p>
+                  
+                    <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start mb-3">
+                      <div *ngFor="let lugar of lugares" class="square d-flex justify-content-center align-items-center" [ngClass]="{
+                          'disponible': lugar.estado === 'disponible',
+                          'ocupado': lugar.estado === 'ocupado',
+                          'reservado': lugar.estado === 'reservado',
+                          'seleccionado': esSeleccionado(lugar)
+                        }" (click)="seleccionarLugar(lugar)">
+                        {{ lugar.nombre }}
+                      </div>
+                    </div>
+                  
+                    <!-- Leyenda -->
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 gap-lg-3 mt-3">
+                      <div class="d-flex align-items-center">
+                        <span class="square disponible me-1"></span> Disponibles
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <span class="square ocupado me-1"></span> Ocupados
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <span class="square reservado me-1"></span> Reservados
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <span class="square seleccionado me-1"></span> Seleccionado
+                      </div>
+                    </div>
+                    </div>
+                    </div>
+                  </div>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-end mt-4 gap-2 flex-wrap">
+          <button class="btn btn-primary px-4" type="button" (click)="guardarReserva()">Reservar</button>
+          <button class="btn btn-outline-secondary px-4" type="button" (click)="abrirVista('seleccion')">Volver</button>
+        </div>
+      </div>
+    </ng-container>
+    <!-- Modal de confirmación -->
+    <div class="modal fade show d-block" tabindex="-1" *ngIf="mostrarModalConfirmacion"
+      style="background-color: rgba(0,0,0,0.5);">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-3">
+          <div class="modal-body">
+            <p class="fw-semibold mb-0">{{ mensajeModal }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+    <ng-container *ngIf="vistaActual === 'moto'">
+      <div class="container-fluid p-3">
+        <!-- Título -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4>
+            <img *ngIf="vehiculoActual" [src]="vehiculoActual.icono" [alt]="vehiculoActual.nombre" width="30"
+              height="30" class="me-2 align-middle" />
+            Reservación:
+          </h4>
+        </div>
+
+        <!-- Formulario principal -->
+        <form class="row g-3">
+          <!-- Fecha -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Seleccione el día:</label>
+            <input type="date" class="form-control" [(ngModel)]="reserva.dia" name="dia">
+          </div>
+
+          <!-- Hora llegada -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Hora de llegada:</label>
+            <input type="time" class="form-control" [(ngModel)]="reserva.horaLlegada" name="horaLlegada">
+          </div>
+
+          <!-- Hora salida -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Hora de salida:</label>
+            <input type="time" class="form-control" [(ngModel)]="reserva.horaSalida" name="horaSalida">
+          </div>
+
+          <!-- Sector -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Sector:</label>
+            <div class="d-flex">
+              <select class="form-select me-2" [(ngModel)]="reserva.sector" name="sector">
+                <option value="">Sector</option>
+                <option *ngFor="let s of sectores">{{ s }}</option>
+              </select>
+              <button class="btn btn-primary" type="button" (click)="verSector()">Ver Sectores</button>
+            </div>
+          </div>
+
+          <!-- Tipo de Vehículo -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Tipo de Vehículo:</label>
+            <div class="d-flex">
+              <input class="form-control me-2" value="Automóvil" disabled>
+              <input type="text" class="form-control" placeholder="Placa" [(ngModel)]="reserva.placa" name="placa">
+            </div>
+          </div>
+        </form>
+
+        <hr class="my-3">
+
+        <!-- Contenedor de mapa + lugares -->
+        <div class="row">
+          <div class="col-12">
+            <div class="border rounded p-3 bg-light">
+              <h6 class="fw-semibold mb-3">Sector: {{ reserva.sector || 'X' }}</h6>
+
+              <div class="row g-3 align-items-center">
+                <!-- Imagen del sector -->
+                <div class="col-lg-6 col-md-12 text-center" *ngIf="imagenSector">
+                  <img [src]="imagenSector" alt="Mapa del sector"
+                    class="img-fluid rounded shadow-sm w-100 sector-imagen" />
+                </div>
+
+                <!-- Cuadrícula de lugares -->
+                <div class="col-lg-6 col-md-12">
+                  <p class="fw-semibold text-center text-lg-start">Seleccione el lugar:</p>
+                
+                  <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start mb-3">
+                    <div *ngFor="let lugar of lugares" class="square d-flex justify-content-center align-items-center" [ngClass]="{
+                                          'disponible': lugar.estado === 'disponible',
+                                          'ocupado': lugar.estado === 'ocupado',
+                                          'reservado': lugar.estado === 'reservado',
+                                          'seleccionado': esSeleccionado(lugar)
+                                        }" (click)="seleccionarLugar(lugar)">
+                      {{ lugar.nombre }}
+                    </div>
+                  </div>
+                
+                  <!-- Leyenda -->
+                  <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 gap-lg-3 mt-3">
+                    <div class="d-flex align-items-center">
+                      <span class="square disponible me-1"></span> Disponibles
+                    </div>
+                    <div class="d-flex align-items-center">
+                      <span class="square ocupado me-1"></span> Ocupados
+                    </div>
+                    <div class="d-flex align-items-center">
+                      <span class="square reservado me-1"></span> Reservados
+                    </div>
+                    <div class="d-flex align-items-center">
+                      <span class="square seleccionado me-1"></span> Seleccionado
+                    </div>
+                  </div>
+                </div>
+                </div>
+                </div>
+                </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-end mt-4 gap-2 flex-wrap">
+          <button class="btn btn-primary px-4" type="button">Reservar</button>
+          <button class="btn btn-outline-secondary px-4" type="button" (click)="abrirVista('seleccion')">Volver</button>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="vistaActual === 'bicicleta'">
+      <div class="container-fluid p-3">
+        <!-- Título -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4>
+            <img *ngIf="vehiculoActual" [src]="vehiculoActual.icono" [alt]="vehiculoActual.nombre" width="30"
+              height="30" class="me-2 align-middle" />
+            Reservación:
+          </h4>
+        </div>
+
+        <!-- Formulario principal -->
+        <form class="row g-3">
+          <!-- Fecha -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Seleccione el día:</label>
+            <input type="date" class="form-control" [(ngModel)]="reserva.dia" name="dia">
+          </div>
+
+          <!-- Hora llegada -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Hora de llegada:</label>
+            <input type="time" class="form-control" [(ngModel)]="reserva.horaLlegada" name="horaLlegada">
+          </div>
+
+          <!-- Hora salida -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Hora de salida:</label>
+            <input type="time" class="form-control" [(ngModel)]="reserva.horaSalida" name="horaSalida">
+          </div>
+
+          <!-- Sector -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Sector:</label>
+            <div class="d-flex">
+              <select class="form-select me-2" [(ngModel)]="reserva.sector" name="sector">
+                <option value="">Sector</option>
+                <option *ngFor="let s of sectores">{{ s }}</option>
+              </select>
+              <button class="btn btn-primary" type="button" (click)="verSector()">Ver Sectores</button>
+            </div>
+          </div>
+
+          <!-- Tipo de Vehículo -->
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Tipo de Vehículo:</label>
+            <div class="d-flex">
+              <input class="form-control me-2" value="Automóvil" disabled>
+              <input type="text" class="form-control" placeholder="Placa" [(ngModel)]="reserva.placa" name="placa">
+            </div>
+          </div>
+        </form>
+
+        <hr class="my-3">
+
+        <!-- Contenedor de mapa + lugares -->
+        <div class="row">
+          <div class="col-12">
+            <div class="border rounded p-3 bg-light">
+              <h6 class="fw-semibold mb-3">Sector: {{ reserva.sector || 'X' }}</h6>
+
+              <div class="row g-3 align-items-center">
+                <!-- Imagen del sector -->
+                <div class="col-lg-6 col-md-12 text-center" *ngIf="imagenSector">
+                  <img [src]="imagenSector" alt="Mapa del sector"
+                    class="img-fluid rounded shadow-sm w-100 sector-imagen" />
+                </div>
+
+                <!-- Cuadrícula de lugares -->
+                <div class="col-lg-6 col-md-12">
+                    <p class="fw-semibold text-center text-lg-start">Seleccione el lugar:</p>
+                  
+                    <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start mb-3">
+                      <div *ngFor="let lugar of lugares" class="square d-flex justify-content-center align-items-center" [ngClass]="{
+                          'disponible': lugar.estado === 'disponible',
+                          'ocupado': lugar.estado === 'ocupado',
+                          'reservado': lugar.estado === 'reservado',
+                          'seleccionado': esSeleccionado(lugar)
+                        }" (click)="seleccionarLugar(lugar)">
+                        {{ lugar.nombre }}
+                      </div>
+                    </div>
+                  
+                    <!-- Leyenda -->
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 gap-lg-3 mt-3">
+                      <div class="d-flex align-items-center">
+                        <span class="square disponible me-1"></span> Disponibles
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <span class="square ocupado me-1"></span> Ocupados
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <span class="square reservado me-1"></span> Reservados
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <span class="square seleccionado me-1"></span> Seleccionado
+                      </div>
+                    </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-end mt-4 gap-2 flex-wrap">
+          <button class="btn btn-primary px-4" type="button">Reservar</button>
+          <button class="btn btn-outline-secondary px-4" type="button" (click)="abrirVista('seleccion')">Volver</button>
+        </div>
+      </div>
+    </ng-container>
+
+
+  </div>
+</div>

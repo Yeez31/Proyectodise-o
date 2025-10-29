@@ -1,0 +1,62 @@
+<div class="reservaciones-container p-4">
+  <h4 class="fw-bold mb-2">Reservaciones</h4>
+  <p class="text-muted mb-4">
+    Gestiona fácilmente tu acceso al estacionamiento y administra tus solicitudes de espacio en línea.
+  </p>
+
+  <!-- Indicadores -->
+  <div class="d-flex flex-wrap gap-3 mb-4">
+    <div class="card-indicador d-flex align-items-center shadow-sm p-3 bg-white rounded-3">
+      <i class="bi bi-card-checklist fs-4 text-primary me-2"></i>
+      <span class="fw-semibold">Espacios disponibles:&nbsp;</span>
+      <span>{{ 10 - reservas.length }}</span>
+    </div>
+
+    <div class="card-indicador d-flex align-items-center shadow-sm p-3 bg-white rounded-3">
+      <i class="bi bi-card-list fs-4 text-primary me-2"></i>
+      <span class="fw-semibold">Espacios ocupados:&nbsp;</span>
+      <span>{{ reservas.length }}</span>
+    </div>
+  </div>
+
+  <hr class="mb-5"/>
+
+  <!-- Estado vacío -->
+  <div *ngIf="reservas.length === 0" class="d-flex flex-column align-items-center justify-content-center text-center mt-5">
+    <img src="assets/movilidad.webp" alt="Car Icon" class="img-fluid mb-3 icono-auto">
+    <p class="text-muted">Aún no tienes ninguna reserva</p>
+    <button class="btn btn-outline-primary mt-2 px-4 py-2 fw-semibold" (click)="abrirModal()">Reservar</button>
+  </div>
+
+  <!-- Lista de reservas -->
+  <div *ngIf="reservas.length > 0" class="row g-3">
+    <div *ngFor="let r of reservas; let i = index" class="col-md-4">
+      <div class="card shadow-sm border-0 p-3 rounded-4">
+        <div class="d-flex align-items-center mb-2">
+          <img [src]="r.icono" [alt]="r.vehiculo" width="35" class="me-2" />
+          <h6 class="fw-bold mb-0 text-capitalize">{{ r.vehiculo }}</h6>
+        </div>
+
+        <p class="mb-1"><strong>Placa:</strong> {{ r.placa }}</p>
+        <p class="mb-1"><strong>Día:</strong> {{ r.dia }}</p>
+        <p class="mb-1"><strong>Sector:</strong> {{ r.sector }}</p>
+
+        <div class="d-flex justify-content-between mt-3">
+          <button class="btn btn-sm btn-outline-primary px-3 fw-semibold">
+            Detalles
+          </button>
+          <button class="btn btn-sm btn-outline-danger px-3 fw-semibold" (click)="cancelarReserva(i)">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Reservación -->
+  <app-modal-reservacion 
+    [visible]="mostrarModal" 
+    (cerrarModal)="cerrarModal()"
+    (reservaGuardada)="agregarReserva($event)">
+  </app-modal-reservacion>
+</div>

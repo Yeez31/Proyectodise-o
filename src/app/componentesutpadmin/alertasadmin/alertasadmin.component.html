@@ -1,0 +1,39 @@
+<div class="container-fluid p-4 alertas-container">
+  <h4 class="fw-semibold mb-2">Alertas</h4>
+  <hr />
+
+  <!-- Campos de texto -->
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Ingresa el mensaje de la alerta</label>
+    <input
+      type="text"
+      class="form-control input-custom"
+      placeholder="Ejemplo: Vehículo mal estacionado en zona 3"
+    />
+  </div>
+
+  <div class="mb-4">
+    <label class="form-label fw-semibold">Ingrese mensaje complementario</label>
+    <input
+      type="text"
+      class="form-control input-custom"
+      placeholder="Ejemplo: Se notificará al personal de seguridad"
+    />
+  </div>
+
+  <hr class="mb-4" />
+
+  <!-- Sección de visualización -->
+  <div class="card shadow-sm border-0 p-3 visualizacion-card">
+    <h5 class="fw-semibold mb-3">Visualización</h5>
+
+    <div class="alerta-box border mx-auto d-flex flex-column align-items-center justify-content-center position-relative">
+      <button class="btn-close position-absolute top-0 end-0 m-2 text-danger" aria-label="Close"></button>
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/10253/10253518.png"
+        alt="alerta"
+        class="alerta-icon"
+      />
+    </div>
+  </div>
+</div>

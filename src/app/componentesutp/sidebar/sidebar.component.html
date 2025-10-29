@@ -1,0 +1,30 @@
+<div class="sidebar d-flex flex-column p-3 text-white"
+     [class.show]="visible"
+     [class.hide]="!visible">
+
+  <div class="text-center mb-4">
+    <img src="assets/logoutp.png" alt="UTP" class="logo">
+  </div>
+
+  <ul class="nav flex-column">
+    <li class="nav-item mb-3">
+      <a routerLink="/inicioutp/estacionamiento"
+         routerLinkActive="active"
+         class="nav-link text-white d-flex align-items-center"
+         (click)="close()">
+        <i class="bi bi-house-door-fill me-2"></i>
+        <span>Estacionamiento</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a routerLink="/inicioutp/reservaciones"
+         routerLinkActive="active"
+         class="nav-link text-white d-flex align-items-center"
+         (click)="close()">
+        <i class="bi bi-calendar-check me-2"></i>
+        <span>Reservaciones</span>
+      </a>
+    </li>
+  </ul>
+</div>

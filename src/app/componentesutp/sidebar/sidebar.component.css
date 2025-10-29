@@ -1,0 +1,54 @@
+.sidebar {
+  width: 250px;
+  background-color: #EF5350;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+/* Logo */
+.logo {
+  width: 100px;
+  margin: 0 auto 1rem;
+}
+
+/* Enlaces */
+.nav-link {
+  color: #fff;
+  transition: background 0.3s ease;
+  border-radius: 8px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-link.active {
+  background-color: #1e3269;
+  font-weight: 600;
+}
+
+/* 🔹 Responsive: colapsa el sidebar en móviles */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    height: 100vh;
+    transform: translateX(-100%);
+    z-index: 1050;
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+
+}

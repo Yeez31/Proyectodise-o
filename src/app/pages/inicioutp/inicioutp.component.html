@@ -1,0 +1,13 @@
+<div class="d-flex min-vh-100">
+  <!-- Sidebar -->
+  <app-sidebar [visible]="sidebarVisible" (closeSidebarEvent)="closeSidebar()" ></app-sidebar>
+
+  <!-- Contenido principal -->
+  <div class="flex-grow-1 d-flex flex-column bg-light">
+    <app-header (toggleSidebar)="toggleSidebar()"></app-header>
+
+    <div class="p-4 flex-grow-1 overflow-auto">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
